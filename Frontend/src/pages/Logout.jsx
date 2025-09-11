@@ -3,7 +3,7 @@ export default function Logout({ onBack,setIsLoggedIn }) {
   const handleLogout = async () => {
     const token=localStorage.getItem("authToken");
     if(token){
-      await fetch("http://localhost:8080/api/logout",{
+      await fetch("https://gpt-backend-mitz.onrender.com/api/logout",{
         method:"POST",
         headers:{Authorization:token},
       });
