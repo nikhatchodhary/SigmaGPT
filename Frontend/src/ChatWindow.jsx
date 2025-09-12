@@ -70,39 +70,8 @@ function ChatWindow(){
         setUsername(storedUser);
       }
     },[])
-     //  If not logged in, show SignIn / SignUp first
-  //  Show login/signup if not logged in
-if (!isLoggedIn) {
-  if (page === "signin") {
-    return (
-      <SignIn
-        onBack={() => {
-          setPage("chat");
-          setIsLoggedIn(true); // after login
-        }}
-      />
-    );
-  }
 
-  if (page === "signup") {
-    return (
-      <SignUp
-        onBack={() => {
-          setPage("signin"); // after signup, redirect to signin
-        }}
-      />
-    );
-  }
 
-  // default → show welcome buttons
-  return (
-    <div>
-      <h1>Welcome</h1>
-      <button onClick={() => setPage("signin")}>Sign In</button>
-      <button onClick={() => setPage("signup")}>Sign Up</button>
-    </div>
-  );
-}
 
     const handleProfileClick=()=>{
         setIsOpen(!isOpen);

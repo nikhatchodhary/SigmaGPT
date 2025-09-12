@@ -6,6 +6,7 @@ import {MyContext} from './MyContext';
 import { useEffect, useState } from 'react';
 import {v1 as uuidv1} from "uuid";
 import SignIn from './pages/SignIn';
+import Welcome from './Welcome';
 function App() {
   const [username,setUsername]=useState(localStorage.getItem("username")||"");
   const [isLoggedIn,setIsLoggedIn]=useState(!!localStorage.getItem("authToken"));
@@ -26,7 +27,7 @@ function App() {
     setAllThreads,username,setUsername,isLoggedIn,setIsLoggedIn,theme,setTheme}}>
       <div className={`app ${theme}`}>  
         <Sidebar/>
-        {isLoggedIn?<ChatWindow/>:<SignIn/> }
+        {isLoggedIn?<ChatWindow/>:<Welcome/> }
       </div>
         </MyContext.Provider> 
     
